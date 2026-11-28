@@ -428,3 +428,56 @@ h2 {
     padding: 0 16px;
   }
 }
+
+/* Optional homepage imagery keeps its space while files are unavailable. */
+.portrait,
+.project-thumbnail {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--bg-code);
+  border: 1px solid var(--border);
+}
+
+.portrait {
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.bio-photo .portrait img,
+.project-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.bio-photo .portrait img {
+  object-fit: cover;
+}
+
+.papertitle {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-thumbnail img {
+    transition: transform 0.2s ease-in-out;
+  }
+}
+
+@media (hover: hover) {
+  .paper:hover .project-thumbnail img {
+    transform: scale(1.06);
+  }
+}
+
+.paper.hover-active .project-thumbnail img {
+  transform: scale(1.06);
+}
+
+@media (max-width: 640px) {
+  .bio-photo .portrait {
+    width: 148px;
+    margin: 0 auto;
+  }
+}
